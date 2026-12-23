@@ -752,6 +752,7 @@ vids.forEach(v => {
 scenesEl.addEventListener('click', e => {
   const b = e.target.closest('.scene-chip'); if(!b) return;
   loadScene(sceneMode, b.dataset.id);
+  applySceneSound(sceneMode, b.dataset.id);   // each scene brings its own default sound
 });
 
 /* per-mode look: tint / light / chalkboard — now layered over the scene video */
@@ -793,6 +794,19 @@ const MODE_MIX = {
   bird:   {birds:.70, leaves:.30, hum:.06},
   jungle: {jungle:.60, bugs:.34, leaves:.28}
 };
+/* a scene can override its mode's mix with its own `mix:{...}` (e.g. a
+   fireplace scene). Falls back to MODE_MIX when the scene has none. */
+function mixFor(mode, id){
+  const sc = (SCENES[mode] || []).find(s => s.id === id);
+  return (sc && sc.mix) ? sc.mix : (MODE_MIX[mode] || {});
+}
+async function applySceneSound(mode, id){
+  await Cafe.start();
+  const mix = mixFor(mode, id);
+  LAYERS.forEach(l => applyLevel(l.id, mix[l.id] || 0));
+  [...document.querySelectorAll('#presets .chip')].forEach(c => c.setAttribute('aria-pressed','false'));
+  reflectSound();
+}
 
 async function switchScene(next){
   if(next === sceneMode || !LOOK[next]) return;
@@ -804,12 +818,8 @@ async function switchScene(next){
   document.querySelector('.board .chalk').textContent = sc.board;
   if(sc.tag) document.getElementById('tagline').textContent = sc.tag;
   renderScenes(next); loadScene(next, chosen[next]);
-  // carry the sound over to match (this runs from a click, so audio may start)
-  await Cafe.start();
-  const mix = MODE_MIX[next];
-  LAYERS.forEach(l => applyLevel(l.id, mix[l.id] || 0));
-  [...document.querySelectorAll('#presets .chip')].forEach(c => c.setAttribute('aria-pressed','false'));
-  reflectSound();
+  // carry the sound over to match the scene (this runs from a click, so audio may start)
+  await applySceneSound(next, chosen[next]);
   setMood(phase === 'idle' ? 'idle' : phase);
 }
 
@@ -1271,7 +1281,7 @@ async function startPhase(next){
   el.start.textContent = 'Pause';
   el.boardSub.textContent = next === 'focus' ? 'do not disturb' : 'back in a bit';
   if(next === 'focus' && !anySound()){
-    const mix = MODE_MIX[sceneMode];
+    const mix = mixFor(sceneMode, chosen[sceneMode]);
     LAYERS.forEach(l => applyLevel(l.id, mix[l.id] || 0));
     [...document.querySelectorAll('#presets .chip')].forEach(c => c.setAttribute('aria-pressed', false));
     reflectSound();
@@ -1438,8 +1448,8 @@ document.addEventListener('keydown', e=>{
 (function(){
   function begin(){
     Cafe.start().catch(()=>{});                  // builds graph now, resumes on gesture
-    const mix = MODE_MIX[sceneMode] || {};
-    LAYERS.forEach(l => applyLevel(l.id, mix[l.id] || 0));   // prime rain so it plays the instant audio unlocks
+    const mix = mixFor(sceneMode, chosen[sceneMode]);
+    LAYERS.forEach(l => applyLevel(l.id, mix[l.id] || 0));   // prime the scene's sound so it plays the instant audio unlocks
     reflectSound();
   }
   begin();                                       // best-effort autoplay on load
