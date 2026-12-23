@@ -641,8 +641,8 @@ const SCENES = {
     {id:'cafe2', name:'Café 4', file:'cafe/cafe2.mp4', mix:{cafe:0.5, rain:0.3, hum:0.12}},
     {id:'cafe8', name:'Café 5', file:'cafe/cafe8.mp4', mix:{cafe:0.46, hum:0.18, rain:0.14}},
     {id:'c1', name:'Café 6', file:'cafe/c1.mp4', mix:{cafe:0.68, hum:0.1, rain:0.06}},
-    {id:'c2', name:'Café 7', file:'cafe/c2.mp4', mix:{fire:0.5, cafe:0.26, hum:0.14}},
-    {id:'c3', name:'Café 8', file:'cafe/c3.mp4', mix:{fire:0.6, hum:0.16, cafe:0.2}}
+    {id:'c2', name:'Café 7', file:'cafe/c2.mp4', mix:{fire:0.5, cafe:0.26}},
+    {id:'c3', name:'Café 8', file:'cafe/c3.mp4', mix:{fire:0.62, cafe:0.2}}
   ],
   bird: [
     {id:'b77784',  name:'Bird 1',  file:'Bird/77784-564423242.mp4', mix:{birds:0.7, jungle:0.3, leaves:0.24}},
@@ -1128,7 +1128,7 @@ const Cafe = (function(){
     async start(){
       if(!started){ build(); started = true; }
       if(ctx.state === 'suspended') await ctx.resume();
-      ['sndRain','sndBirds','sndJungle'].forEach(id=>{ const el=document.getElementById(id); if(el && el.paused) el.play().catch(()=>{}); });
+      ['sndRain','sndBirds','sndJungle','sndFire'].forEach(id=>{ const el=document.getElementById(id); if(el && el.paused) el.play().catch(()=>{}); });
     },
     set(name, v){ if(started && L[name]) L[name].gain.setTargetAtTime(v, ctx.currentTime, 0.02); },
     setMaster(v){ if(started) master.gain.setTargetAtTime(v, ctx.currentTime, 0.15); },
