@@ -789,9 +789,9 @@ function setMood(m){
 
 /* the soundscape that belongs to each scene, applied on switch */
 const MODE_MIX = {
-  cafe:   {rain:.85},
-  bird:   {birds:.85},
-  jungle: {jungle:.85}
+  cafe:   {cafe:.60, rain:.26, hum:.12},
+  bird:   {birds:.70, leaves:.30, hum:.06},
+  jungle: {jungle:.60, bugs:.34, leaves:.28}
 };
 
 async function switchScene(next){
