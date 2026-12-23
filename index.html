@@ -927,7 +927,7 @@ const Cafe = (function(){
       const bands = [[290,4,.55],[640,5,.42],[1180,6,.30],[2350,7,.18]];
       bands.forEach(([f,q,amt],i)=>{
         const bp = ctx.createBiquadFilter(); bp.type='bandpass'; bp.frequency.value=f; bp.Q.value=q;
-        const lvl = g(amt*0.5), swell = ctx.createOscillator(), sa = g(amt*0.5);
+        const lvl = g(amt*0.32), swell = ctx.createOscillator(), sa = g(amt*0.32);
         swell.frequency.value = 0.07 + i*0.031; swell.connect(sa); sa.connect(lvl.gain); swell.start();
         const pn = pan((i%2?1:-1)*0.35);
         const s = src(brownBuf, 0.85 + i*0.06);
@@ -940,7 +940,7 @@ const Cafe = (function(){
     /* ── FIRE ─────────────────────────────── */
     L.fire = g(0);
     { const lp = ctx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value = 340;
-      const flick = ctx.createOscillator(), fa = g(0.22), base = g(0.6);
+      const flick = ctx.createOscillator(), fa = g(0.22), base = g(0.4);
       flick.frequency.value = 0.7; flick.connect(fa);
       const body = g(0.55); fa.connect(body.gain);
       chain(src(brownBuf, 0.8), lp, base, body, L.fire);
@@ -1099,15 +1099,19 @@ const Cafe = (function(){
         nextBug = now + (0.14 + Math.random()*0.5) / (0.5 + bugLvl);
       }
 
-      // fireplace crackles, sometimes in clusters
+      // fireplace crackles — frequent woody pops + bright snaps (less wind, more fire)
       if(fire > 0.02 && now > nextCrackle){
-        const cluster = Math.random() < 0.22 ? 2 + Math.floor(Math.random()*4) : 1;
+        const cluster = Math.random() < 0.30 ? 2 + Math.floor(Math.random()*5) : 1;
         for(let i=0;i<cluster;i++){
-          setTimeout(()=> burst({ freq: 1400 + Math.random()*3200, q: 3,
-            vol: (0.05 + Math.random()*0.16) * fire, dur: 0.04 + Math.random()*0.09,
-            p: (Math.random()*2-1)*0.7, send: 0.25 }), i*(30 + Math.random()*90));
+          const woody = Math.random() < 0.45;
+          setTimeout(()=> burst({
+            freq: woody ? 360 + Math.random()*620 : 1500 + Math.random()*3400,
+            q:    woody ? 2 : 4,
+            vol:  (woody ? 0.07 + Math.random()*0.17 : 0.05 + Math.random()*0.14) * fire,
+            dur:  woody ? 0.05 + Math.random()*0.12 : 0.03 + Math.random()*0.07,
+            p: (Math.random()*2-1)*0.7, send: 0.22 }), i*(24 + Math.random()*70));
         }
-        nextCrackle = now + 0.15 + Math.random()*1.1;
+        nextCrackle = now + 0.07 + Math.random()*0.5;
       }
       // café room events
       if(cafe > 0.05 && now > nextEvent){
