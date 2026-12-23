@@ -634,32 +634,32 @@ const R2_BASE = 'https://pub-8b10b2b9672041afa1db15de8815b6bc.r2.dev/';   // stu
 
 const SCENES = {
   cafe: [
-    {id:'cafe1', name:'Café 1', file:'cafe/cafe.mp4'},
-    {id:'cafe7', name:'Café 2', file:'cafe/cafe7.mp4'},
-    {id:'cafe6', name:'Café 3', file:'cafe/cafe6.mp4'},
-    {id:'cafe2', name:'Café 4', file:'cafe/cafe2.mp4'},
-    {id:'cafe8', name:'Café 5', file:'cafe/cafe8.mp4'},
-    {id:'c1', name:'Café 6', file:'cafe/c1.mp4'},
-    {id:'c2', name:'Café 7', file:'cafe/c2.mp4'},
-    {id:'c3', name:'Café 8', file:'cafe/c3.mp4'}
+    {id:'cafe1', name:'Café 1', file:'cafe/cafe.mp4', mix:{rain:0.52, cafe:0.4, hum:0.08}},
+    {id:'cafe7', name:'Café 2', file:'cafe/cafe7.mp4', mix:{rain:0.5, cafe:0.34, hum:0.12}},
+    {id:'cafe6', name:'Café 3', file:'cafe/cafe6.mp4', mix:{hum:0.34, cafe:0.3, rain:0.12}},
+    {id:'cafe2', name:'Café 4', file:'cafe/cafe2.mp4', mix:{cafe:0.5, rain:0.3, hum:0.12}},
+    {id:'cafe8', name:'Café 5', file:'cafe/cafe8.mp4', mix:{cafe:0.46, hum:0.18, rain:0.14}},
+    {id:'c1', name:'Café 6', file:'cafe/c1.mp4', mix:{cafe:0.68, hum:0.1, rain:0.06}},
+    {id:'c2', name:'Café 7', file:'cafe/c2.mp4', mix:{fire:0.5, cafe:0.26, hum:0.14}},
+    {id:'c3', name:'Café 8', file:'cafe/c3.mp4', mix:{fire:0.6, hum:0.16, cafe:0.2}}
   ],
   bird: [
-    {id:'b77784',  name:'Bird 1',  file:'Bird/77784-564423242.mp4'},
+    {id:'b77784',  name:'Bird 1',  file:'Bird/77784-564423242.mp4', mix:{birds:0.7, jungle:0.3, leaves:0.24}},
     {id:'b25096',  name:'Bird 2',  file:'Bird/25096-347958089.mp4'},
-    {id:'b172986', name:'Bird 3',  file:'Bird/172986-848188095.mp4'},
+    {id:'b172986', name:'Bird 3',  file:'Bird/172986-848188095.mp4', mix:{birds:0.6, leaves:0.3, rain:0.18}},
     {id:'b29529',  name:'Bird 4',  file:'Bird/29529-376565555.mp4'},
     {id:'b225929', name:'Bird 5',  file:'Bird/225929.mp4'},
-    {id:'b140111', name:'Bird 6',  file:'Bird/140111-774507949.mp4'},
+    {id:'b140111', name:'Bird 6',  file:'Bird/140111-774507949.mp4', mix:{birds:0.74, rain:0.18, leaves:0.22}},
     {id:'b200427', name:'Bird 7',  file:'Bird/200427-912684284.mp4'},
-    {id:'b326249', name:'Bird 8',  file:'clips/bird8.mp4'},
+    {id:'b326249', name:'Bird 8',  file:'clips/bird8.mp4', mix:{birds:0.66, jungle:0.26, leaves:0.28}},
     {id:'b265501', name:'Bird 9',  file:'clips/bird9.mp4'},
-    {id:'b1287',   name:'Bird 10', file:'clips/bird10.mp4'}
+    {id:'b1287',   name:'Bird 10', file:'clips/bird10.mp4', mix:{birds:0.5, rain:0.3, leaves:0.2}}
   ],
   jungle: [
-    {id:'j37088',  name:'Jungle 1', file:'jungle/37088-413229662.mp4'},
-    {id:'j109726', name:'Jungle 2', file:'jungle/109726-685086332.mp4'},
-    {id:'j132204', name:'Jungle 3', file:'jungle/132204-752663087.mp4'},
-    {id:'j239782', name:'Jungle 4', file:'clips/jungle4.mp4'}
+    {id:'j37088',  name:'Jungle 1', file:'jungle/37088-413229662.mp4', mix:{rain:0.5, jungle:0.4, leaves:0.2}},
+    {id:'j109726', name:'Jungle 2', file:'jungle/109726-685086332.mp4', mix:{jungle:0.5, leaves:0.34, birds:0.2, rain:0.1}},
+    {id:'j132204', name:'Jungle 3', file:'jungle/132204-752663087.mp4', mix:{rain:0.46, jungle:0.44, leaves:0.2}},
+    {id:'j239782', name:'Jungle 4', file:'clips/jungle4.mp4', mix:{leaves:0.5, jungle:0.4, birds:0.18}}
   ]
 };
 
