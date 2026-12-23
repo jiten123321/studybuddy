@@ -1516,15 +1516,12 @@ document.addEventListener('keydown', e=>{
   }, {passive:true});
   ['mousedown','focus'].forEach(ev => no.addEventListener(ev, flee));
   no.addEventListener('touchstart', flee, {passive:false});
-  // press "w" to summon it any time (the scheduled one is now hourly)
+  // press "w" to summon it any time (the scheduled one runs every 30 min)
   addEventListener('keydown', e=>{ if((e.key==='w'||e.key==='W') && e.target.tagName!=='INPUT') show(); });
-  // TESTING: pop up ~2s after opening so it's easy to see. Remove this line
-  // to go back to launch-quiet behaviour.
-  setTimeout(show, 2000);
-  // Scheduled reminder: first fires one hour after opening, then every hour.
+  // Scheduled reminder: quiet on launch, then every 30 minutes.
   // (Press "w" to summon it any time.)
-  const HOUR = 3600000;
-  setInterval(show, HOUR);
+  const HALF_HOUR = 1800000;
+  setInterval(show, HALF_HOUR);
 })();
 </script>
 </body>
